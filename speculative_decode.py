@@ -1,7 +1,5 @@
 """
-Day 3: Speculative Decoding Engine
-
-Implements speculative decoding from scratch.
+Speculative decoding engine implemented from scratch.
 Supports two modes:
   - Base draft model (Phi-3 Mini, no fine-tuning)
   - DPO-tuned draft model (Phi-3 Mini + LoRA adapter)

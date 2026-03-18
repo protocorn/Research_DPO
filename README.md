@@ -276,9 +276,8 @@ Research_DPO/
 ├── test_trained_model.py             # Qualitative model output checks
 ├── check_vocab_compatibility.py      # Verifies Phi-3 Mini/Medium share identical vocabulary
 ├── check_dataset.py                  # Validates dataset stats, tool coverage, and deduplication
-├── final_adapter/                    # Saved LoRA adapter (~50MB)
-│   ├── adapter_config.json
-│   ├── adapter_model.safetensors
+├── final_adapter/                    # LoRA adapter config and tokenizer files
+│   ├── adapter_config.json           # adapter_model.safetensors excluded via .gitignore
 │   └── tokenizer files
 └── README.md
 ```
@@ -303,10 +302,10 @@ Use the provided `dpo_clean.jsonl` directly, or regenerate via `data_generation.
 Requires 24GB+ VRAM (tested on RTX 3090 via Vast.ai, ~$0.40 total):
 
 ```bash
-python train_dpo.py --no-wandb
+python train_dpo.py
 
 # Dry run (verify setup before full training):
-python train_dpo.py --dry-run --no-wandb
+python train_dpo.py --dry-run
 ```
 
 Adapter saved to `./final_adapter/`.

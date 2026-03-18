@@ -5,7 +5,7 @@ Data:    dpo_clean.jsonl
 
 Run:
     python train_dpo.py
-    python train_dpo.py --dry-run   (2 steps, just to verify setup)
+    python train_dpo.py --dry-run   (10 steps, just to verify setup)
 """
 
 import os
@@ -22,7 +22,6 @@ from transformers import (
 )
 from peft import LoraConfig, get_peft_model, TaskType
 from trl import DPOTrainer, DPOConfig
-import wandb
 
 
 # ---------------------------------------------------------------------------
@@ -73,10 +72,6 @@ class Config:
     logging_steps: int = 10
     save_steps: int = 100
     eval_steps: int = 100
-    run_name: str = "phi3-dpo-at-alignment"
-    
-    # W&B — set to None to disable
-    wandb_project: str = "at-speculative-decoding"
 
 
 # ---------------------------------------------------------------------------
@@ -205,23 +200,6 @@ def load_compatible_phi3_config(model_name: str):
 
 def train(config: Config, dry_run: bool = False):
 
-    # W&B setup
-    if config.wandb_project:
-        wandb.init(
-            project=config.wandb_project,
-            name=config.run_name,
-            config={
-                "model": config.model_name,
-                "beta": config.beta,
-                "lora_r": config.lora_r,
-                "lora_alpha": config.lora_alpha,
-                "learning_rate": config.learning_rate,
-                "num_epochs": config.num_epochs,
-                "batch_size": config.per_device_train_batch_size * config.gradient_accumulation_steps,
-                "max_length": config.max_length,
-            }
-        )
-
     # Load data
     train_dataset, val_dataset = load_dataset(config.data_path, config.val_split)
 
@@ -265,8 +243,7 @@ def train(config: Config, dry_run: bool = False):
         eval_strategy="steps",
         save_total_limit=2,
         load_best_model_at_end=True,
-        report_to="wandb" if config.wandb_project else "none",
-        run_name=config.run_name,
+        report_to="none",
 
         remove_unused_columns=False,
     )
@@ -305,9 +282,6 @@ def train(config: Config, dry_run: bool = False):
     tokenizer.save_pretrained(adapter_path)
     print(f"\nAdapter saved to: {adapter_path}")
     print("This is all you need to load the fine-tuned model later.")
-
-    if config.wandb_project:
-        wandb.finish()
 
     return trainer
 
@@ -388,14 +362,10 @@ if __name__ == "__main__":
                         help="Run inference test on saved model")
     parser.add_argument("--beta", type=float, default=0.1,
                         help="DPO beta parameter (default: 0.1)")
-    parser.add_argument("--no-wandb", action="store_true",
-                        help="Disable W&B logging")
     args = parser.parse_args()
 
     config = Config()
     config.beta = args.beta
-    if args.no_wandb:
-        config.wandb_project = None
 
     if args.test:
         test_inference(config)

@@ -1,4 +1,4 @@
-# quick_check.py
+# check_dataset.py
 import json
 from collections import Counter
 
@@ -18,9 +18,9 @@ print(f"Avg rejected length: {sum(rejected_lens)/len(rejected_lens):.0f} chars")
 
 # Chosen should be longer on average (more specific = more words)
 if sum(chosen_lens) > sum(rejected_lens):
-    print("✓ Chosen responses are longer on average (good)")
+    print("Chosen responses are longer on average (good)")
 else:
-    print("⚠ Rejected responses are longer — check for flipped pairs")
+    print("WARNING: Rejected responses are longer — check for flipped pairs")
 
 # Tool name coverage
 tools = ["jaws", "nvda", "voiceover", "zoomtext", "dragon",
@@ -40,7 +40,7 @@ for tool, count in tool_counts.most_common():
 starts = [" ".join(p["prompt"].split()[:12]) for p in pairs]
 dupes = {k: v for k, v in Counter(starts).items() if v > 2}
 if dupes:
-    print(f"\n⚠ {len(dupes)} near-duplicate prompt starts found")
+    print(f"\n{len(dupes)} near-duplicate prompt starts found")
     print(dupes)
 else:
-    print(f"\n✓ No near-duplicate prompts detected")
+    print(f"\nNo near-duplicate prompts detected")

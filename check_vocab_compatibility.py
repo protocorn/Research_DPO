@@ -9,5 +9,5 @@ for i in range(0, min(len(mini), len(medium)), 32):
         mismatches += 1
 
 print(f"Vocab size: mini={len(mini)}, medium={len(medium)}")
-print("✓ Identical" if mismatches == 0 else f"✗ {mismatches} mismatches")
+print("Identical" if mismatches == 0 else f"{mismatches} mismatches")
 
