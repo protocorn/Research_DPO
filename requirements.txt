@@ -1,0 +1,10 @@
+torch
+transformers
+peft
+trl
+datasets
+wandb
+bitsandbytes
+accelerate
+google-genai
+python-dotenv
