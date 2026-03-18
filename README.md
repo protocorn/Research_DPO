@@ -274,7 +274,8 @@ Research_DPO/
 ├── train_dpo.py                      # QLoRA + DPO fine-tuning
 ├── speculative_decode.py             # Speculative decoding engine + A/B runner
 ├── test_trained_model.py             # Qualitative model output checks
-├── check.py / quick_check.py        # Utility sanity checks
+├── check_vocab_compatibility.py      # Verifies Phi-3 Mini/Medium share identical vocabulary
+├── check_dataset.py                  # Validates dataset stats, tool coverage, and deduplication
 ├── final_adapter/                    # Saved LoRA adapter (~50MB)
 │   ├── adapter_config.json
 │   ├── adapter_model.safetensors
